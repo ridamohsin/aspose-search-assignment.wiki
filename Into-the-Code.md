@@ -8,13 +8,13 @@ In this application a user can apply following three different types of searches
  3. Regex Search     
 
 **APIs Used**      
-This application makes use of the **GroupDocs.Search API for .Net v1.2.0** [Download Link](http://www.groupdocs.com/downloads/search/net) (Download link) to perform the search on documents
+This application makes use of the **GroupDocs.Search API for .Net v1.2.0** [Download Link](http://www.groupdocs.com/downloads/search/net) to perform the search on documents
 
 **Application Information**      
 Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms     
 
 **Description of the Code**
-* The [Default.aspx](https://github.com/ridamohsin/aspose-search-assignment/blob/master/Aspose.Search.Assignment/Default.aspx) file contains the Front end UI i-e the main page.
+* The [Default.aspx](https://github.com/ridamohsin/aspose-search-assignment/blob/master/Aspose.Search.Assignment/Default.aspx) file contains the Front end UI i.e the main page.
 * The UI based logic is performed in [Default.aspx.cs](https://github.com/ridamohsin/aspose-search-assignment/blob/master/Aspose.Search.Assignment/Default.aspx.cs) file.      
 * The [Search.cs](https://github.com/ridamohsin/aspose-search-assignment/blob/master/Aspose.Search.Assignment/Helpers/Search.cs) class contains the search related functions
 * The [UIBasedUtility.cs](https://github.com/ridamohsin/aspose-search-assignment/blob/master/Aspose.Search.Assignment/Helpers/UIBasedUtility.cs) file contains all the functions required to update/format the UI
@@ -23,7 +23,7 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
 
     ```ruby
       protected void Page_Load(object sender, EventArgs e)    
-        {    
+      {    
             List<string> list = Helpers.UIBasedUtility.GetSearchTypesData();    
             //populate drop down with search types on initial pageload    
             if (!IsPostBack)    
@@ -32,12 +32,12 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
                 SearchTypeDropDownList.DataBind();    
                 searchType = Helpers.CommonValues.SimpleSearch;    
             }    
-        }
+      }
      ```
 2. Upon search button click, a call to the requisite search type is made and the results are bind with the list view to show found records on front end.  
 ```ruby
- protected void SearchSubmitButton_Click(object sender, EventArgs e)
-        {
+     protected void SearchSubmitButton_Click(object sender, EventArgs e)
+     {
             //get the search terms value from the text boxes
             string searchTerm1 = SearchTerm1TextBox.Text.Trim().ToString();
             string searchTerm2 = SearchTerm2TextBox.Text != null ? SearchTerm2TextBox.Text.Trim().ToString():String.Empty;
@@ -62,21 +62,21 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
             //show the results in the list view
             ResultsListView.DataSource = searchResults;
             ResultsListView.DataBind();
-        }
+     }
 ```        
 3.Before performing any of the search operation, the documents in which the terms are to be searched are first indexed. For this we use the API and first Create the index and then add the documents to that index so they can now be manipulated for performing search     
    ```ruby
-   private static Index CreateDocumentIndex()
-        {
-            // Create index
-            Index index = new Index(CommonValues.indexPath);
-            //adding a test custom extractor
-            index.CustomExtractors.Add(new CustomizedFieldExtractor());
-            // adding all files from folder and its subfolders to the index
-            index.AddToIndex(CommonValues.documentsDir);
-            index.Update();
-            return index;
-        }
+    private static Index CreateDocumentIndex()
+    {
+        // Create index
+        Index index = new Index(CommonValues.indexPath);
+        //adding a test custom extractor
+        index.CustomExtractors.Add(new CustomizedFieldExtractor());
+        // adding all files from folder and its subfolders to the index
+        index.AddToIndex(CommonValues.documentsDir);
+        index.Update();
+        return index;
+    }
 ```
 4.For simple search the documents are indexed and then search function is called   
 ```ruby

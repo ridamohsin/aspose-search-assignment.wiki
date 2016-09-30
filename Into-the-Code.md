@@ -64,7 +64,7 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
             ResultsListView.DataBind();
         }
 ```        
-3. Before performing any of the search operation, the documents in which the terms are to be searched are first indexed. For this we use the API and first Create the index and then add the documents to that index so they can now be manipulated for performing search 
+3.Before performing any of the search operation, the documents in which the terms are to be searched are first indexed. For this we use the API and first Create the index and then add the documents to that index so they can now be manipulated for performing search     
    ```ruby
    private static Index CreateDocumentIndex()
         {

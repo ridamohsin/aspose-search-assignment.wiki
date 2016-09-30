@@ -3,8 +3,8 @@
 
 **Background**
 In this application a user can apply following three different types of searches on the documents placed in a specified folder    
-1. Simple Search
-2. Boolean Search
-3. Regex Search
+ 1. Simple Search    
+ 2. Boolean Search    
+ 3. Regex Search    
 
 **Using the Code**

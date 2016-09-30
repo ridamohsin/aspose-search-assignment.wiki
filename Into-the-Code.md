@@ -20,7 +20,8 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
 * The [UIBasedUtility.cs](https://github.com/ridamohsin/aspose-search-assignment/blob/master/Aspose.Search.Assignment/Helpers/UIBasedUtility.cs) file contains all the functions required to update/format the UI
 * The [App_Data](https://github.com/ridamohsin/aspose-search-assignment/tree/master/Aspose.Search.Assignment/App_Data) folder contains the application related data, including the Sample documents folder and the indexed folder
 1. **On Page Load** The Drop Down List is populated on the initial page load and gets the values of available search types
-```ruby
+
+  ```ruby
       protected void Page_Load(object sender, EventArgs e)    
       {    
             List<string> list = Helpers.UIBasedUtility.GetSearchTypesData();    
@@ -32,9 +33,10 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
                 searchType = Helpers.CommonValues.SimpleSearch;    
             }    
       }
-```
-2. Upon search button click, a call to the requisite search type is made and the results are bind with the list view to show found records on front end.  
-```ruby
+  ```
+2. Upon search button click, a call to the requisite search type is made and the results are bind with the list view to show found records on front end.
+
+  ```ruby
      protected void SearchSubmitButton_Click(object sender, EventArgs e)
      {
             //get the search terms value from the text boxes
@@ -62,9 +64,10 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
             ResultsListView.DataSource = searchResults;
             ResultsListView.DataBind();
      }
-```        
-3. Before performing any of the search operation, the documents in which the terms are to be searched are first indexed. For this we use the API and first Create the index and then add the documents to that index so they can now be manipulated for performing search   
-```ruby
+  ```        
+3. Before performing any of the search operation, the documents in which the terms are to be searched are first indexed. For this we use the API and first Create the index and then add the documents to that index so they can now be manipulated for performing search
+
+  ```ruby
     private static Index CreateDocumentIndex()
     {
         // Create index
@@ -76,9 +79,10 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
         index.Update();
         return index;
     }
-```
-4. For simple search the documents are indexed and then search function is called   
-```ruby
+  ```
+4. For simple search the documents are indexed and then search function is called
+
+  ```ruby
     public static List<Document> SimpleSearch(string searchString)
     {
             //Create index and documents to index
@@ -92,8 +96,9 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
             
             return documentList;
      }
-```  
-5. Boolean search requires two terms 
+  ```  
+5. Boolean search requires two terms
+
 ```ruby
    public static List<Document> BooleanSearch(string firstTerm, string secondTerm)
    {
@@ -108,8 +113,9 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
             return documentList;
     }
 ```
-6. Regex Search performs two searches after indexing the documents,one based on relevent key and the other based on regex string and then combines both results in a single list    
-```ruby
+6. Regex Search performs two searches after indexing the documents,one based on relevent key and the other based on regex string and then combines both results in a single list
+
+  ```ruby
     public static List<Document> RegexSearch(string relevantKey, string regexString)
     {
             // Create index and add documents to index
@@ -131,10 +137,11 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
             //return the list
             return documentList;
     }
-```
+  ```
 7. A Custom Validator is applied to check if the term entered is boolean. For the time being it only tests if the term is enclosed in round brackets     
 **In Default.aspx.cs**
-```ruby
+
+  ```ruby
 <asp:CustomValidator ID="BooleanStringValidator"
                         runat="server" ControlToValidate="SearchTerm1TextBox"
                         ErrorMessage="Not a boolean expression"
@@ -156,11 +163,12 @@ function validateBoolean(oSrc, args) {
         }
     }
 }
-```
-8. This code snippet from GenerateDocumentList(SearchResults searchResults, string searchTerm) function gets only our required fields from result 
-```ruby
+  ```
+8. This code snippet from GenerateDocumentList(SearchResults searchResults, string searchTerm) function gets only our required fields from result
+
+  ```ruby
     foreach (DocumentResultInfo documentResultInfo in searchResults)
     {
                 documentList.Add(new Document { FileName = documentResultInfo.FileName, HitCount = documentResultInfo.HitCount, SearchTerm = searchTerm });
     }
-```
+  ```

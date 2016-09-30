@@ -4,7 +4,7 @@ This Project has been built on Visual Studio 2015 with .Net Framework 4.5.2. In 
 
 **Download Project**    
 [Download Zip](https://github.com/ridamohsin/aspose-search-assignment/archive/master.zip)  
-Besides downloading the compressed folder, the project can also be clone from the [project's link](https://github.com/ridamohsin/aspose-search-assignment) on github  
+Besides downloading the compressed folder, the project can also be cloned from the [project's link](https://github.com/ridamohsin/aspose-search-assignment) on github  
 
 **Running the project**
 * Once downloaded and extracted(in case of zipped folder), you can run the project by opening the Porjects's solution file namely **Aspose.Search.Assignment.sln** in Visual Studio.   

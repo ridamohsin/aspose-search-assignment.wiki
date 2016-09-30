@@ -8,7 +8,7 @@ In this application a user can apply following three different types of searches
  3. Regex Search     
 
 **APIs Used**      
-This application makes use of the **GroupDocs.Search API for .Net v1.2.0** [Download Link](http://www.groupdocs.com/downloads/search/net) to perform the search on documents
+This application makes use of the **GroupDocs.Search API for .Net v1.2.0**  ([Download Link] )(http://www.groupdocs.com/downloads/search/net) to perform the search on documents
 
 **Application Information**      
 Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms     

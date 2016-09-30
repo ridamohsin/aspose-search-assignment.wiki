@@ -75,9 +75,8 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
             {
                 documentList.Add(new Document { FileName = documentResultInfo.FileName, HitCount = documentResultInfo.HitCount, SearchTerm = searchTerm });
             }`    
-
 5. For simple search the documents are indexed and then search function is called   
- ` public static List<Document> SimpleSearch(string searchString)
+ `public static List<Document> SimpleSearch(string searchString)
         {
             //Create index and documents to index
             Index index = CreateDocumentIndex();

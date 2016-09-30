@@ -17,7 +17,8 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
 * The [Default.aspx](https://github.com/ridamohsin/aspose-search-assignment/blob/master/Aspose.Search.Assignment/Default.aspx) file contains the Front end UI i-e the main page.
 * The UI based logic is performed in [Default.aspx.cs](https://github.com/ridamohsin/aspose-search-assignment/blob/master/Aspose.Search.Assignment/Default.aspx.cs) file.      
 **On Page Load**    
- 1. The Drop Down List is populated on the initial page load and gets the values of available search types
+ 1. The Drop Down List is populated on the initial page load and gets the values of available search types     
+
 ` protected void Page_Load(object sender, EventArgs e)
         {
             List<string> list = Helpers.UIBasedUtility.GetSearchTypesData();

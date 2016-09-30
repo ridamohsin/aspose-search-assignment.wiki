@@ -20,7 +20,7 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
 * The [UIBasedUtility.cs](https://github.com/ridamohsin/aspose-search-assignment/blob/master/Aspose.Search.Assignment/Helpers/UIBasedUtility.cs) file contains all the functions required to update/format the UI
 * The [App_Data](https://github.com/ridamohsin/aspose-search-assignment/tree/master/Aspose.Search.Assignment/App_Data) folder contains the application related data, including the Sample documents folder and the indexed folder
 
-1. **On Page Load** The Drop Down List is populated on the initial page load and gets the values of available search types
+1.**On Page Load** The Drop Down List is populated on the initial page load and gets the values of available search types
 
 ```ruby
       protected void Page_Load(object sender, EventArgs e)    
@@ -35,7 +35,7 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
           }    
       }
 ```
-2. Upon search button click, a call to the requisite search type is made and the results are bind with the list view to show found records on front end.
+2.Upon search button click, a call to the requisite search type is made and the results are bind with the list view to show found records on front end.
 
 ```ruby
      protected void SearchSubmitButton_Click(object sender, EventArgs e)
@@ -66,7 +66,7 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
          ResultsListView.DataBind();
      }
 ```        
-3. Before performing any of the search operation, the documents in which the terms are to be searched are first indexed. For this we use the API and first Create the index and then add the documents to that index so they can now be manipulated for performing search
+3.Before performing any of the search operation, the documents in which the terms are to be searched are first indexed. For this we use the API and first Create the index and then add the documents to that index so they can now be manipulated for performing search
 
 ```ruby
     private static Index CreateDocumentIndex()

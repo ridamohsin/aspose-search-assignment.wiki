@@ -14,10 +14,11 @@ Besides downloading the compressed folder, the project can also be cloned from t
 
 **Application in Action**     
 * The Main Screen of the application contains the following components:   
-1. A single text box in case of simple search and two text boxes for boolean and regex search. This is where the user will enter the terms he wants to search in the documents.   
-2. A drop down menu to select the search type.
-3. A search button to carry out the search action.
-4. A highlighted region that gives the path of the folder where the documents on which search will be carried out are kept
+    1. A single text box in case of simple search and two text boxes for boolean and regex search. This is where the user will enter the terms he wants to search in the documents.     
+    2. A drop down menu to select the search type.    
+    3. A search button to carry out the search action.    
+    4. A region that gives the path of the folder where the documents on which search will be carried out are kept           
+    5. A List View that shows the results of a particular search
 
 * **Simple Search** allows user to simply search for a term that has been indexed from the documents
 ![Simple Search](https://github.com/ridamohsin/aspose-search-assignment/blob/master/screen%20shots/Simple.png?raw=true)

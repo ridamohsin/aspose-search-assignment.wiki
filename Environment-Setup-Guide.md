@@ -1,6 +1,6 @@
 This page contains the necessary information needed to run the project on the user's system    
 **Pre Requisites**
-This Project has been built on Visual Studio 2015 with .Net Framework 4.5.2. In order to run the application the user must have the same or higher version of .net Framework installed on his system  
+This Project has been built on Visual Studio 2015 with .Net Framework 4.5.2. In order to run the application the user must have visual studio installed on his system with support for the same or higher version of .Net Framework     
 
 **Download Project**    
 [Download Zip](https://github.com/ridamohsin/aspose-search-assignment/archive/master.zip)  

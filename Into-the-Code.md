@@ -19,6 +19,7 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
 * The [Search.cs](https://github.com/ridamohsin/aspose-search-assignment/blob/master/Aspose.Search.Assignment/Helpers/Search.cs) class contains the search related functions
 * The [UIBasedUtility.cs](https://github.com/ridamohsin/aspose-search-assignment/blob/master/Aspose.Search.Assignment/Helpers/UIBasedUtility.cs) file contains all the functions required to update/format the UI
 * The [App_Data](https://github.com/ridamohsin/aspose-search-assignment/tree/master/Aspose.Search.Assignment/App_Data) folder contains the application related data, including the Sample documents folder and the indexed folder
+
 1.**On Page Load** The Drop Down List is populated on the initial page load and gets the values of available search types
 
 ```ruby

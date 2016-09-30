@@ -19,7 +19,7 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
 **On Page Load**    
  1. The Drop Down List is populated on the initial page load and gets the values of available search types     
 
-`protected void Page_Load(object sender, EventArgs e)
+    `protected void Page_Load(object sender, EventArgs e)
         {
             List<string> list = Helpers.UIBasedUtility.GetSearchTypesData();
             //populate drop down with search types on initial pageload

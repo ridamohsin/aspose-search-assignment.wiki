@@ -64,7 +64,7 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
             ResultsListView.DataBind();
      }
 ```        
-3.Before performing any of the search operation, the documents in which the terms are to be searched are first indexed. For this we use the API and first Create the index and then add the documents to that index so they can now be manipulated for performing search     
+3. Before performing any of the search operation, the documents in which the terms are to be searched are first indexed. For this we use the API and first Create the index and then add the documents to that index so they can now be manipulated for performing search     
    ```ruby
     private static Index CreateDocumentIndex()
     {
@@ -78,10 +78,10 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
         return index;
     }
 ```
-4.For simple search the documents are indexed and then search function is called   
+4. For simple search the documents are indexed and then search function is called   
 ```ruby
-  public static List<Document> SimpleSearch(string searchString)
-        {
+    public static List<Document> SimpleSearch(string searchString)
+    {
             //Create index and documents to index
             Index index = CreateDocumentIndex();
 
@@ -92,12 +92,12 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
             List<Document> documentList = GenerateDocumentList(searchResults, searchString);
             
             return documentList;
-        }
+     }
 ```  
-5.Boolean search requires two terms 
+5. Boolean search requires two terms 
 ```ruby
- public static List<Document> BooleanSearch(string firstTerm, string secondTerm)
-        {
+   public static List<Document> BooleanSearch(string firstTerm, string secondTerm)
+   {
             // Create index and add documents to index
             Index index = CreateDocumentIndex();
 
@@ -107,12 +107,12 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
             //Generate a list of documents from the search results
             List<Document> documentList = GenerateDocumentList(searchResults, firstTerm + "OR" + secondTerm);
             return documentList;
-        }
+    }
 ```
-6.Regex Search performs two searches after indexing the documents,one based on relevent key and the other based on regex string and then comvines both results in a single list    
+6. Regex Search performs two searches after indexing the documents,one based on relevent key and the other based on regex string and then combines both results in a single list    
 ```ruby
- public static List<Document> RegexSearch(string relevantKey, string regexString)
-        {
+    public static List<Document> RegexSearch(string relevantKey, string regexString)
+    {
             // Create index and add documents to index
             Index index = CreateDocumentIndex();
 
@@ -131,9 +131,9 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
 
             //return the list
             return documentList;
-        }
+    }
 ```
-7.A Custom Validator is applied to check if the term entered is boolean. For the time being it only tests if the term is enclosed in round brackets     
+7. A Custom Validator is applied to check if the term entered is boolean. For the time being it only tests if the term is enclosed in round brackets     
 **In Default.aspx.cs**
 ```ruby
 <asp:CustomValidator ID="BooleanStringValidator"
@@ -158,10 +158,10 @@ function validateBoolean(oSrc, args) {
     }
 }
 ```
-8.This code snippet from GenerateDocumentList(SearchResults searchResults, string searchTerm) function gets only our required fields from result 
+8. This code snippet from GenerateDocumentList(SearchResults searchResults, string searchTerm) function gets only our required fields from result 
 ```ruby
- foreach (DocumentResultInfo documentResultInfo in searchResults)
-            {
+    foreach (DocumentResultInfo documentResultInfo in searchResults)
+    {
                 documentList.Add(new Document { FileName = documentResultInfo.FileName, HitCount = documentResultInfo.HitCount, SearchTerm = searchTerm });
-            }
+    }
 ```

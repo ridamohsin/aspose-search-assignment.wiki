@@ -16,8 +16,8 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
 **Description of the Code**
 * The [Default.aspx](https://github.com/ridamohsin/aspose-search-assignment/blob/master/Aspose.Search.Assignment/Default.aspx) file contains the Front end UI i-e the main page.
 * The UI based logic is performed in [Default.aspx.cs](https://github.com/ridamohsin/aspose-search-assignment/blob/master/Aspose.Search.Assignment/Default.aspx.cs) file.      
-**On Page Load**    
- 1. The Drop Down List is populated on the initial page load and gets the values of available search types     
+    
+1. **On Page Load** The Drop Down List is populated on the initial page load and gets the values of available search types     
 
     ` protected void Page_Load(object sender, EventArgs e)    
         {    
@@ -31,7 +31,7 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
             }    
         }`
 
- 2. Upon search button click, a call to the requisite search type is made and the results are bind with the list view to show found records on front end.    ` protected void SearchSubmitButton_Click(object sender, EventArgs e)
+2. Upon search button click, a call to the requisite search type is made and the results are bind with the list view to show found records on front end.    ` protected void SearchSubmitButton_Click(object sender, EventArgs e)
         {
             //get the search terms value from the text boxes
             string searchTerm1 = SearchTerm1TextBox.Text.Trim().ToString();
@@ -57,8 +57,9 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
             //show the results in the list view
             ResultsListView.DataSource = searchResults;
             ResultsListView.DataBind();
-        }`     
-3. Before performing any of the search operation, the documents in which the terms are to be searched are first indexed. For this we use the API and first Create the index and then add the documents to that index so they can now be manipulated for performing search    `private static Index CreateDocumentIndex()
+        }`         
+3. Before performing any of the search operation, the documents in which the terms are to be searched are first indexed. For this we use the API and first Create the index and then add the documents to that index so they can now be manipulated for performing search 
+   `private static Index CreateDocumentIndex()
         {
             // Create index
             Index index = new Index(CommonValues.indexPath);
@@ -68,14 +69,15 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
             index.AddToIndex(CommonValues.documentsDir);
             index.Update();
             return index;
-        }`
+        }`     
 4.This code snippet from GenerateDocumentList(SearchResults searchResults, string searchTerm) function gets only our required fields from result 
 ` foreach (DocumentResultInfo documentResultInfo in searchResults)
             {
                 documentList.Add(new Document { FileName = documentResultInfo.FileName, HitCount = documentResultInfo.HitCount, SearchTerm = searchTerm });
-            }`
+            }`    
 
-5. For simple search the documents are indexed and then search function is called    ` public static List<Document> SimpleSearch(string searchString)
+5. For simple search the documents are indexed and then search function is called   
+ ` public static List<Document> SimpleSearch(string searchString)
         {
             //Create index and documents to index
             Index index = CreateDocumentIndex();

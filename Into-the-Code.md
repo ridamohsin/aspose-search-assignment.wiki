@@ -16,7 +16,9 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
 **Description of the Code**
 * The [Default.aspx](https://github.com/ridamohsin/aspose-search-assignment/blob/master/Aspose.Search.Assignment/Default.aspx) file contains the Front end UI i-e the main page.
 * The UI based logic is performed in [Default.aspx.cs](https://github.com/ridamohsin/aspose-search-assignment/blob/master/Aspose.Search.Assignment/Default.aspx.cs) file.      
-    
+* The [Search.cs](https://github.com/ridamohsin/aspose-search-assignment/blob/master/Aspose.Search.Assignment/Helpers/Search.cs) class contains the search related functions
+* The [UIBasedUtility.cs](https://github.com/ridamohsin/aspose-search-assignment/blob/master/Aspose.Search.Assignment/Helpers/UIBasedUtility.cs) file contains all the functions required to update/format the UI
+* The [App_Data](https://github.com/ridamohsin/aspose-search-assignment/tree/master/Aspose.Search.Assignment/App_Data) folder contains the application related data, including the Sample documents folder and the indexed folder
 1. **On Page Load** The Drop Down List is populated on the initial page load and gets the values of available search types     
 
     ` protected void Page_Load(object sender, EventArgs e)    
@@ -69,13 +71,8 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
             index.AddToIndex(CommonValues.documentsDir);
             index.Update();
             return index;
-        }`     
-4.This code snippet from GenerateDocumentList(SearchResults searchResults, string searchTerm) function gets only our required fields from result 
-` foreach (DocumentResultInfo documentResultInfo in searchResults)
-            {
-                documentList.Add(new Document { FileName = documentResultInfo.FileName, HitCount = documentResultInfo.HitCount, SearchTerm = searchTerm });
-            }`    
-5. For simple search the documents are indexed and then search function is called   
+        }`  
+4.For simple search the documents are indexed and then search function is called   
  `public static List<Document> SimpleSearch(string searchString)
         {
             //Create index and documents to index
@@ -88,4 +85,65 @@ Built in Visual Studio 2015, .Net Framework 4.5.2 using ASP.Net WebForms
             List<Document> documentList = GenerateDocumentList(searchResults, searchString);
             
             return documentList;
-        }` 
+        }`  
+5.Boolean search requires two terms ` public static List<Document> BooleanSearch(string firstTerm, string secondTerm)
+        {
+            // Create index and add documents to index
+            Index index = CreateDocumentIndex();
+
+            // Search in index based on applying OR operation on first and second term
+            SearchResults searchResults = index.Search(firstTerm + "OR" + secondTerm);
+
+            //Generate a list of documents from the search results
+            List<Document> documentList = GenerateDocumentList(searchResults, firstTerm + "OR" + secondTerm);
+            return documentList;
+        }`
+6.Regex Search performs two searches after indexing the documents,one based on relevent key and the other based on regex string and then comvines both results in a single list    
+`public static List<Document> RegexSearch(string relevantKey, string regexString)
+        {
+            // Create index and add documents to index
+            Index index = CreateDocumentIndex();
+
+            // Search for documents based on the relevent key
+            SearchResults searchResults1 = index.Search(relevantKey);
+
+            //Search for documents based on the regex string
+            SearchResults searchResults2 = index.Search(regexString);
+
+            //Generate a list of documents from the search results for both relevent key and regex string
+            List<Document> releventKeyResults = searchResults1.Count > 0 ? GenerateDocumentList(searchResults1, "Relevent Key (" + relevantKey + ") Based Results") : GenerateEmptyResult("Relevent Key(" + relevantKey + ") Based Results");
+            List<Document> regexStringResults = searchResults2.Count > 0 ? GenerateDocumentList(searchResults2, "Regex String (" + regexString + ") Based Results") : GenerateEmptyResult("Regex String(" + regexString + ") Based Results"); ;
+
+            //combine the results in a single list
+            List<Document> documentList = releventKeyResults.Concat(regexStringResults).ToList();
+
+            //return the list
+            return documentList;
+        }`
+7.A Custom Validator is applied to check if the term entered is boolean. For the time being it only tests if the term is enclosed in round brackets     
+**In Default.aspx.cs**
+`<asp:CustomValidator ID="BooleanStringValidator"
+                        runat="server" ControlToValidate="SearchTerm1TextBox"
+                        ErrorMessage="Not a boolean expression"
+                        ForeColor="Red"
+                        ClientValidationFunction="validateBoolean" Display="Dynamic"></asp:CustomValidator>`  
+**Validation performed in Custom.js**    
+`
+function validateBoolean(oSrc, args) {
+    args.IsValid = true;
+    var searchType = $('.searchtype-list').find(":selected").text();
+    if (searchType == "Boolean") {
+        var searchText = $.trim($('.search-term').val());
+        if ((searchText[0] == "(") && (searchText[searchText.length - 1] == ")")) {
+            args.IsValid = true;
+        }
+        else {
+            args.IsValid = false;
+        }
+    }
+}`
+8.This code snippet from GenerateDocumentList(SearchResults searchResults, string searchTerm) function gets only our required fields from result 
+` foreach (DocumentResultInfo documentResultInfo in searchResults)
+            {
+                documentList.Add(new Document { FileName = documentResultInfo.FileName, HitCount = documentResultInfo.HitCount, SearchTerm = searchTerm });
+            }` 

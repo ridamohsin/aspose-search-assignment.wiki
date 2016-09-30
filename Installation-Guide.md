@@ -1,0 +1,12 @@
+This page contains the necessary information needed to run the project on the user's system
+**Pre Requisites**
+This Project has been built on Visual Studio 2015 with .Net Framework 4.5.2. In order to run the application the user must have the same or higher version of .net Framework installed on his system  
+
+**Download Project**
+[Download Zip](https://github.com/ridamohsin/aspose-search-assignment/archive/master.zip)  
+Besides downloading the compressed folder, the project can also be clone from the [project's link](https://github.com/ridamohsin/aspose-search-assignment) on github  
+
+**Running the project**
+* Once downloaded and extracted(in case of zipped folder), you can run the project by opening the Porjects's solution file namely **Aspose.Search.Assignment.sln** in Visual Studio.   
+* Build the solution(Build->Build Solution or Ctrl+Shift+B). Visual Studio will take care of restoring the Nuget packages required for the application.   
+* Run the application. For this smiply click on the Green play button or pres F5. 
